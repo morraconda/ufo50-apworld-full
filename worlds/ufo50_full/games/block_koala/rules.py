@@ -18,16 +18,19 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
 
     regions["Menu"].connect(regions["Start"])
 
-    regions["Start"].connect(regions["Bottom Left"], rule=lambda state: state.has(gate_start_bottom_left, player))
-    regions["Bottom Left"].connect(regions["Mid Left"], rule=lambda state: state.has(gate_bottom_left_mid_left, player))
-
-    regions["Mid Left"].connect(regions["Bottom Right"], rule=lambda state: state.has(gate_mid_left_bottom_right, player))
-    regions["Mid Left"].connect(regions["Top"], rule=lambda state: state.has(gate_mid_left_top, player))
-
-    regions["Bottom Right"].connect(regions["Boss"], rule=lambda state: state.has(gate_bottom_right_boss, player))
-    regions["Bottom Right"].connect(regions["Mid Right"], rule=lambda state: state.has(gate_mid_right_top, player))
-
-    regions["Mid Right"].connect(regions["Top"], rule=lambda state: state.has(gate_mid_right_top, player))
+    # every gate opens both ways: holding its item lets you cross in either direction
+    gate_edges: list[tuple[str, str, str]] = [
+        ("Start", "Bottom Left", gate_start_bottom_left),
+        ("Bottom Left", "Mid Left", gate_bottom_left_mid_left),
+        ("Mid Left", "Bottom Right", gate_mid_left_bottom_right),
+        ("Mid Left", "Top", gate_mid_left_top),
+        ("Bottom Right", "Boss", gate_bottom_right_boss),
+        ("Bottom Right", "Mid Right", gate_mid_right_top),
+        ("Mid Right", "Top", gate_mid_right_top),
+    ]
+    for a, b, gate in gate_edges:
+        regions[a].connect(regions[b], rule=lambda state, g=gate: state.has(g, player))
+        regions[b].connect(regions[a], rule=lambda state, g=gate: state.has(g, player))
 
 
     set_rule(world.get_location("Block Koala - Gift"), rule=lambda state: True)

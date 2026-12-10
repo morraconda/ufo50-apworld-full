@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from BaseClasses import Region
 from worlds.generic.Rules import set_rule
 
-from .items import GAME_NAME, COFFEE, COFFEE_FOR_FINAL
+from .items import GAME_NAME, COFFEE, COFFEE_FOR_CHERRY
 
 if TYPE_CHECKING:
     from ... import UFO50World
@@ -42,7 +42,10 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
     # The final sector sits in Gate 4, but reaching it in-game also needs a coffee bridge
     # long enough to cross (23) -- so its clear check carries that as an extra rule.
     set_rule(world.get_location(_g("Final Sector")),
-             lambda state: state.has(coffee, player, COFFEE_FOR_FINAL))
+             lambda state: state.has(coffee, player, COFFEE_FOR_CHERRY))
 
-    # Gold/Cherry live in the Gate 22 region (behind "22 Capsule Gate"), so no per-
-    # location rule -- and crucially NOT gated on the coffee bridge / the final sector.
+    # Gold/Cherry live in the Gate 22 region (behind "22 Capsule Gate"). Gold has no per-
+    # location rule and is NOT gated on the coffee bridge / the final sector; Cherry
+    # additionally needs COFFEE_FOR_CHERRY coffee (same as the Final Sector).
+    set_rule(world.get_location(_g("Cherry")),
+             lambda state: state.has(coffee, player, COFFEE_FOR_CHERRY))

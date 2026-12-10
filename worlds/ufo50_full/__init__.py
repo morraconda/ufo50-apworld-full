@@ -524,7 +524,7 @@ class UFO50World(World):
                                   "Bushido Ball", "Hyper Contender", "Pingolf",
                                   "Lords of Diskonia", "Cyber Owls", "Ninpek",
                                   "Rakshasa", "Valbrace", "Rock On! Island", "Camouflage",
-                                  "Overbold", "Mooncat", "Golfaria"}
+                                  "Overbold", "Mooncat", "Golfaria", "Onion Delivery"}
 
     def get_filler_item_name(self) -> str:
         if not self.included_games:

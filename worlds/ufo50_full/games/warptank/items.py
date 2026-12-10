@@ -40,7 +40,7 @@ GATES: dict[str, int] = {
     "22 Capsule Gate": 515,
 }
 COFFEE_COUNT = 30
-COFFEE_FOR_FINAL = 23       # bridge is crossable -> also enough for Gold and Cherry
+COFFEE_FOR_CHERRY = 23      # bridge is crossable; also what Final Sector needs
 
 
 item_table: dict[str, ItemInfo] = {

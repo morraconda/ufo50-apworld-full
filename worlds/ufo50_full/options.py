@@ -92,22 +92,23 @@ class CartridgeItemChains(DefaultOnToggle):
 
 class ReleaseOnCherryGames(OptionSet):
     """
-    Games listed here send every remaining check in that game when you earn its Cherry.
+    Automatically send all checks in a game on collecting its Cherry Disk.
+    Defaults to all games except Rail Heist.
     """
     internal_name = "release_on_cherry_games"
     display_name = "Release On Cherry Games"
     valid_keys = {game_name for game_name in game_ids.keys() if game_name != "Main Menu"}
-    default = list(DEATH_LINK_RULES)
+    default = [game for game in DEATH_LINK_RULES if game != "Rail Heist"]
 
 
 class ReleaseOnGoldGames(OptionSet):
     """
-    Games listed here send every remaining check in that game when you earn its Gold.
+    Automatically send all checks in a game on collecting its Gold Disk.
     """
     internal_name = "release_on_gold_games"
     display_name = "Release On Gold Games"
     valid_keys = {game_name for game_name in game_ids.keys() if game_name != "Main Menu"}
-    default = ["Golfaria", "Porgy", "Vainger", "Combatants", "Rock On! Island"]
+    default = ["Golfaria", "Warptank", "Porgy", "Vainger", "Combatants", "Rock On! Island"]
 
 
 class PilotQuestStart(Toggle):

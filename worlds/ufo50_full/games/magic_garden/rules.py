@@ -35,9 +35,9 @@ JUMP = f"{GAME_NAME} - Jump"
 #     AND Jump                                20000 Score, Gold, Cherry
 
 _SPHERE_TWO_LOCS = ("20 Oppies Saved", "30 Oppies Saved")
-_MID_TIER_LOCS = ("40 Oppies Saved", "50 Oppies Saved", "8x Multiplier",
+_MID_TIER_LOCS = ("40 Oppies Saved", "50 Oppies Saved",
                   *(f"{n} Score" for n in range(1000, 5001, 1000)))
-_HIGH_TIER_LOCS = tuple(f"{n} Oppies Saved" for n in range(60, 101, 10))
+_HIGH_TIER_LOCS = (*(f"{n} Oppies Saved" for n in range(60, 101, 10)), "8x Multiplier")
 _TOP_TIER_LOCS = (*(f"{n} Oppies Saved" for n in range(110, 201, 10)), "10000 Score", "15000 Score", "20000 Score",
                   "Gold", "Cherry")
 

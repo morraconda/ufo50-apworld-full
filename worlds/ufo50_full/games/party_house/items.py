@@ -61,8 +61,8 @@ GUESTS: list[Guest] = [
     Guest("Auctioneer", 28, cost=9, cash_score=3),
     Guest("Monkey", 29, cost=3, pop_score=2, is_trouble=True),
     Guest("Rock Star", 30, cost=5, cash_score=2, pop_score=2, is_trouble=True),
-    Guest("Gangster", 31, cost=6, cash_score=4, is_trouble=True),
-    Guest("Gambler", 32, cost=7, cash_score=3, pop_score=1, is_trouble=True),
+    Guest("Gangster", 31, cost=6, cash_score=3, is_trouble=True),
+    Guest("Gambler", 32, cost=7, cash_score=2, pop_score=1, is_trouble=True),
     Guest("Werewolf", 33, cost=5, pop_score=1),
     Guest("Mascot", 34, cost=5, pop_score=1),
     Guest("Introvert", 35, cost=4, pop_score=1),
@@ -77,13 +77,13 @@ GUESTS: list[Guest] = [
     Guest("Cheerleader", 44, cost=5, util_score=2),
     Guest("Alien", 50, cost=40, is_star=True),
     Guest("Dinosaur", 51, cost=25, is_trouble=True, is_star=True),
-    Guest("Leprechaun", 52, cost=50, cash_score=1, is_star=True),
-    Guest("Genie", 53, cost=55, util_score=1, is_star=True),
+    Guest("Leprechaun", 52, cost=50, is_star=True),
+    Guest("Genie", 53, cost=55, is_star=True),
     Guest("Mermaid", 54, cost=35, util_score=-1, is_star=True),
-    Guest("Dragon", 55, cost=30, util_score=-2, is_star=True),
+    Guest("Dragon", 55, cost=30, util_score=-1, is_star=True),
     Guest("Ghost", 56, cost=45, util_score=1, is_star=True),
     Guest("Unicorn", 57, cost=45, is_star=True, is_flag=True),
-    Guest("Superhero", 58, cost=50, pop_score=1, is_star=True),
+    Guest("Superhero", 58, cost=50, is_star=True),
 ]
 NUM_GUESTS = len(GUESTS)
 assert NUM_GUESTS == 43

@@ -19,19 +19,21 @@ cartridge_item = "Progressive Top Speed"
 #   102 Handbrake -- without it gas+brake while turning never starts a drift
 #                    (so no drift / spin attack); reversing is unaffected.
 #   103 Progressive Top Speed -- top speed starts at 3 of the 7 speedometer bars; each
-#                    copy is +1 bar (4 copies = vanilla, the 5th goes past it). Extra
-#                    copies are also this game's filler.
+#                    copy is +1 bar (4 copies = vanilla, the 5th goes past it).
+# Encouragement is the do-nothing filler (hence a "bad filler" game).
 # Gating is in rules.py.
 THROTTLE = "Throttle"
 HANDBRAKE = "Handbrake"
 TOP_SPEED = "Progressive Top Speed"
 NUM_TOP_SPEED = 5
+FILLER = "Encouragement"
 
 
 item_table: dict[str, ItemInfo] = {
     THROTTLE: ItemInfo(101, IC.progression, 1),
     HANDBRAKE: ItemInfo(102, IC.progression, 1),
     TOP_SPEED: ItemInfo(103, IC.progression, NUM_TOP_SPEED),
+    FILLER: ItemInfo(200, IC.filler, 0),
 }
 
 
@@ -48,10 +50,8 @@ def create_item(item_name: str, world: "UFO50World", item_class: IC = None) -> I
 
 
 def create_items(world: "UFO50World") -> list[Item]:
-    # Throttle + Handbrake + 5 Progressive Top Speed into the pool; the framework pads
-    # the rest with more Progressive Top Speed (as filler)
     return _create_items(GAME_NAME, item_table, world)
 
 
 def get_filler_item_name(world: "UFO50World") -> str:
-    return f"{GAME_NAME} - {TOP_SPEED}"
+    return f"{GAME_NAME} - {FILLER}"

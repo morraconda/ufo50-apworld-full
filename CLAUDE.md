@@ -124,7 +124,7 @@ unfilled locations with filler:
 `fill_slot_data()` sends `included_games` (list of game **numbers**), `goal_games`
 (numbers), and the per-game option values the mod needs (`porgy_*`,
 `block_koala_level_randomizer`, `warptank_level_randomizer`, `defer_sphere_1_games`,
-`release_on_cherry_games` (game numbers, default every game: an earned Cherry makes
+`release_on_cherry_games` (game numbers, default every game but Rail Heist: an earned Cherry makes
 the mod send every location `apclient_get_missing_locations()` still lists for that game,
 once per session per game, from the Cherry sweep in `oArchipelago_Step_0.gml`), `release_on_gold_games` (game numbers;
 same release on earning that game's Gold, default Golfaria/Porgy/Vainger/Combatants/Rock On! Island), `cherry_enabled_games` (game names), `death_link` (bool), `deathlink_games` (game
@@ -307,7 +307,8 @@ There is **no `findprependtrim`** — to insert before a block whitespace-insens
 use `findreplacetrim` and repeat the `find` inside `code`. `find:` blocks may contain
 blank lines. Multiple patches per event = a YAML list under one key, applied in order.
 Non-game framework files: `Archipelago_Internal_General.yaml`, `Archipelago_Internal_Saving.yaml`,
-`Archipelago_Internal_Text.yaml`, `Archipelago_Internal_Traps.yaml`, `Archipelago_Internal_DeathLink.yaml`.
+`Archipelago_Internal_Text.yaml`, `Archipelago_Internal_Traps.yaml`, `Archipelago_Internal_DeathLink.yaml`,
+`Archipelago_Internal_TerminalCodes.yaml` (`NNNN-APGO` = release game N via `ap_release_game`).
 
 **Never end a `code:` block with a `//` line comment as its last line — except plain
 `append` on a bare object event.** YAML's `|-` (strip chomping) drops the block's own
